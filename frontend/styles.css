@@ -1,0 +1,780 @@
+/* CSS Variables for Color Themes */
+:root {
+    --accent-color: hsl(168, 60%, 40%);
+    --accent-light: hsl(168, 60%, 95%);
+    --text-primary: #333;
+    --text-secondary: #666;
+    --bg-white: #fff;
+    --border-color: #ddd;
+    --sidebar-bg: hsl(168, 60%, 35%);
+}
+
+/* Color Themes */
+[data-color-theme="teal"] {
+    --accent-color: hsl(168, 60%, 40%);
+    --accent-light: hsl(168, 60%, 95%);
+    --sidebar-bg: hsl(168, 60%, 35%);
+}
+
+[data-color-theme="navy"] {
+    --accent-color: hsl(220, 60%, 35%);
+    --accent-light: hsl(220, 60%, 95%);
+    --sidebar-bg: hsl(220, 60%, 30%);
+}
+
+[data-color-theme="burgundy"] {
+    --accent-color: hsl(345, 60%, 35%);
+    --accent-light: hsl(345, 60%, 95%);
+    --sidebar-bg: hsl(345, 60%, 30%);
+}
+
+[data-color-theme="forest"] {
+    --accent-color: hsl(150, 50%, 30%);
+    --accent-light: hsl(150, 50%, 95%);
+    --sidebar-bg: hsl(150, 50%, 25%);
+}
+
+[data-color-theme="charcoal"] {
+    --accent-color: hsl(0, 0%, 25%);
+    --accent-light: hsl(0, 0%, 95%);
+    --sidebar-bg: hsl(0, 0%, 20%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: #f5f5f5;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Editor Panel */
+.editor-panel {
+    width: 400px;
+    background: var(--bg-white);
+    border-right: 1px solid var(--border-color);
+    padding: 24px;
+    overflow-y: auto;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.editor-panel h1 {
+    font-size: 24px;
+    color: var(--text-primary);
+}
+
+.btn-new {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-new:hover {
+    background: var(--sidebar-bg);
+}
+
+.form-section {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-section h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.experience-item,
+.education-item {
+    background: #f9f9f9;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.experience-item input,
+.education-item input,
+.experience-item textarea {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.btn-add {
+    background: transparent;
+    border: 2px dashed var(--border-color);
+    color: var(--text-secondary);
+    padding: 12px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-add:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* Preview Panel */
+.preview-panel {
+    margin-left: 400px;
+    flex: 1;
+    padding: 24px;
+    background: #e8e8e8;
+    min-height: 100vh;
+}
+
+/* Template Picker */
+.template-picker {
+    background: var(--bg-white);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.template-picker h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.template-options {
+    display: flex;
+    gap: 16px;
+}
+
+.template-card {
+    width: 120px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.template-card:hover {
+    transform: translateY(-2px);
+}
+
+.template-card.active {
+    position: relative;
+}
+
+.template-card.active::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 3px solid #3b82f6;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.template-preview {
+    width: 120px;
+    height: 80px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* Classic Template Preview */
+.classic-preview {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.classic-preview .tp-header {
+    height: 12px;
+    background: #333;
+    margin-bottom: 4px;
+}
+
+.classic-preview .tp-line {
+    height: 1px;
+    background: #999;
+    margin: 4px 0;
+}
+
+.classic-preview .tp-content {
+    flex: 1;
+    padding: 4px 0;
+}
+
+.classic-preview .tp-col {
+    height: 6px;
+    background: #ccc;
+    margin-bottom: 3px;
+    width: 80%;
+}
+
+/* Modern Template Preview */
+.modern-preview {
+    display: flex;
+}
+
+.modern-preview .tp-sidebar {
+    width: 35%;
+    background: #666;
+}
+
+.modern-preview .tp-main {
+    flex: 1;
+    background: #f5f5f5;
+    padding: 8px;
+}
+
+/* Minimal Template Preview */
+.minimal-preview {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    background: #fff;
+}
+
+.minimal-preview .tp-header-min {
+    height: 10px;
+    background: #333;
+    width: 60%;
+    margin-bottom: 8px;
+}
+
+.minimal-preview .tp-gap {
+    height: 12px;
+}
+
+.minimal-preview .tp-col-min {
+    height: 4px;
+    background: #ddd;
+    margin-bottom: 4px;
+}
+
+.template-name {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 8px;
+    color: var(--text-secondary);
+}
+
+.template-card.active .template-name {
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+.checkmark {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: #3b82f6;
+    color: white;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.template-card.active .checkmark {
+    display: flex;
+}
+
+/* Color Picker */
+.color-picker {
+    background: var(--bg-white);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.color-picker h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.color-options {
+    display: flex;
+    gap: 12px;
+}
+
+.color-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+}
+
+.color-circle:hover {
+    transform: scale(1.1);
+}
+
+.color-circle.active {
+    border-color: #333;
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #333;
+}
+
+/* Preview Container */
+.preview-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+/* Resume Preview - A4 Size */
+.resume-preview {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    padding: 20mm;
+    font-size: 11pt;
+    line-height: 1.5;
+}
+
+/* ===== CLASSIC TEMPLATE ===== */
+.template-classic {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.template-classic .r-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.template-classic .r-name {
+    font-size: 28pt;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.template-classic .r-title {
+    font-size: 12pt;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.template-classic .r-contact {
+    text-align: center;
+    font-size: 10pt;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--text-primary);
+}
+
+.template-classic .r-section {
+    margin-bottom: 20px;
+}
+
+.template-classic .r-section-title {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #999;
+    color: var(--text-primary);
+}
+
+.template-classic .r-summary {
+    text-align: justify;
+    font-size: 10.5pt;
+}
+
+.template-classic .r-experience-item,
+.template-classic .r-education-item {
+    margin-bottom: 15px;
+}
+
+.template-classic .r-job-header,
+.template-classic .r-edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.template-classic .r-job-title,
+.template-classic .r-degree {
+    font-weight: bold;
+    font-size: 11pt;
+}
+
+.template-classic .r-company,
+.template-classic .r-school {
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+.template-classic .r-date {
+    font-size: 10pt;
+    color: var(--text-secondary);
+}
+
+.template-classic .r-job-desc {
+    font-size: 10.5pt;
+    margin-top: 4px;
+}
+
+.template-classic .r-skills {
+    font-size: 10.5pt;
+}
+
+/* ===== MODERN TEMPLATE ===== */
+.template-modern {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    padding: 0;
+}
+
+.template-modern .r-sidebar {
+    width: 35%;
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 25px;
+    min-height: 297mm;
+}
+
+.template-modern .r-main {
+    flex: 1;
+    padding: 25px;
+}
+
+.template-modern .r-sidebar .r-name {
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.template-modern .r-sidebar .r-title {
+    font-size: 11pt;
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+.template-modern .r-sidebar-section {
+    margin-bottom: 25px;
+}
+
+.template-modern .r-sidebar-title {
+    font-size: 11pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+}
+
+.template-modern .r-contact-item {
+    font-size: 10pt;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.template-modern .r-skill-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 9pt;
+    margin: 3px;
+}
+
+.template-modern .r-main .r-section {
+    margin-bottom: 25px;
+}
+
+.template-modern .r-main .r-section-title {
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.template-modern .r-summary {
+    font-size: 10.5pt;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.template-modern .r-experience-item,
+.template-modern .r-education-item {
+    margin-bottom: 20px;
+}
+
+.template-modern .r-job-title,
+.template-modern .r-degree {
+    font-size: 12pt;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.template-modern .r-company-school {
+    font-size: 10.5pt;
+    color: var(--accent-color);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.template-modern .r-date {
+    font-size: 9.5pt;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.template-modern .r-job-desc {
+    font-size: 10pt;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ===== MINIMAL TEMPLATE ===== */
+.template-minimal {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding: 30mm;
+}
+
+.template-minimal .r-header {
+    margin-bottom: 40px;
+}
+
+.template-minimal .r-name {
+    font-size: 32pt;
+    font-weight: 300;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.template-minimal .r-title {
+    font-size: 14pt;
+    font-weight: 400;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.template-minimal .r-contact {
+    font-size: 10pt;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.template-minimal .r-section {
+    margin-bottom: 35px;
+}
+
+.template-minimal .r-section-title {
+    font-size: 11pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.template-minimal .r-summary {
+    font-size: 11pt;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 90%;
+}
+
+.template-minimal .r-experience-item,
+.template-minimal .r-education-item {
+    margin-bottom: 30px;
+}
+
+.template-minimal .r-job-header,
+.template-minimal .r-edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.template-minimal .r-job-title,
+.template-minimal .r-degree {
+    font-size: 13pt;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.template-minimal .r-company,
+.template-minimal .r-school {
+    font-size: 11pt;
+    color: var(--accent-color);
+    margin-top: 4px;
+}
+
+.template-minimal .r-date {
+    font-size: 10pt;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.template-minimal .r-job-desc {
+    font-size: 10.5pt;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.template-minimal .r-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.template-minimal .r-skill-item {
+    font-size: 10.5pt;
+    color: var(--text-secondary);
+}
+
+/* Download Button */
+.btn-download {
+    display: block;
+    width: 210mm;
+    margin: 0 auto;
+    padding: 14px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-download:hover {
+    background: var(--sidebar-bg);
+    transform: translateY(-1px);
+}
+
+.btn-download:active {
+    transform: translateY(0);
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #333;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Scrollbar Styling */
+.editor-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.editor-panel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.editor-panel::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+.editor-panel::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}

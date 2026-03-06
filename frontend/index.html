@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Panel: Editor -->
+        <div class="editor-panel">
+            <div class="editor-header">
+                <h1>Resume Builder</h1>
+                <button class="btn-new" onclick="createNewResume()">+ New Resume</button>
+            </div>
+            
+            <section class="form-section">
+                <h2>Personal Information</h2>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="Software Engineer">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="+1 234 567 890">
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="New York, NY">
+                </div>
+                <div class="form-group">
+                    <label for="summary">Professional Summary</label>
+                    <textarea id="summary" rows="4" placeholder="Brief summary about yourself..."></textarea>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Experience</h2>
+                <div id="experience-container">
+                    <div class="experience-item">
+                        <input type="text" class="exp-title" placeholder="Job Title">
+                        <input type="text" class="exp-company" placeholder="Company">
+                        <input type="text" class="exp-date" placeholder="Date Range">
+                        <textarea class="exp-desc" rows="3" placeholder="Job description..."></textarea>
+                    </div>
+                </div>
+                <button type="button" class="btn-add" onclick="addExperience()">+ Add Experience</button>
+            </section>
+
+            <section class="form-section">
+                <h2>Education</h2>
+                <div id="education-container">
+                    <div class="education-item">
+                        <input type="text" class="edu-degree" placeholder="Degree">
+                        <input type="text" class="edu-school" placeholder="School">
+                        <input type="text" class="edu-date" placeholder="Graduation Year">
+                    </div>
+                </div>
+                <button type="button" class="btn-add" onclick="addEducation()">+ Add Education</button>
+            </section>
+
+            <section class="form-section">
+                <h2>Skills</h2>
+                <div class="form-group">
+                    <label for="skills">Skills (comma separated)</label>
+                    <textarea id="skills" rows="3" placeholder="JavaScript, React, Node.js, Python..."></textarea>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Panel: Preview -->
+        <div class="preview-panel">
+            <!-- Template Picker -->
+            <div class="template-picker">
+                <h3>Choose Template</h3>
+                <div class="template-options">
+                    <div class="template-card active" data-template="classic" onclick="selectTemplate('classic')">
+                        <div class="template-preview classic-preview">
+                            <div class="tp-header"></div>
+                            <div class="tp-line"></div>
+                            <div class="tp-content">
+                                <div class="tp-col"></div>
+                            </div>
+                        </div>
+                        <span class="template-name">Classic</span>
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="template-card" data-template="modern" onclick="selectTemplate('modern')">
+                        <div class="template-preview modern-preview">
+                            <div class="tp-sidebar"></div>
+                            <div class="tp-main"></div>
+                        </div>
+                        <span class="template-name">Modern</span>
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="template-card" data-template="minimal" onclick="selectTemplate('minimal')">
+                        <div class="template-preview minimal-preview">
+                            <div class="tp-header-min"></div>
+                            <div class="tp-gap"></div>
+                            <div class="tp-col-min"></div>
+                        </div>
+                        <span class="template-name">Minimal</span>
+                        <div class="checkmark">✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Theme Picker -->
+            <div class="color-picker">
+                <h3>Accent Color</h3>
+                <div class="color-options">
+                    <div class="color-circle active" data-color="teal" style="background-color: hsl(168, 60%, 40%);" onclick="selectColor('teal')"></div>
+                    <div class="color-circle" data-color="navy" style="background-color: hsl(220, 60%, 35%);" onclick="selectColor('navy')"></div>
+                    <div class="color-circle" data-color="burgundy" style="background-color: hsl(345, 60%, 35%);" onclick="selectColor('burgundy')"></div>
+                    <div class="color-circle" data-color="forest" style="background-color: hsl(150, 50%, 30%);" onclick="selectColor('forest')"></div>
+                    <div class="color-circle" data-color="charcoal" style="background-color: hsl(0, 0%, 25%);" onclick="selectColor('charcoal')"></div>
+                </div>
+            </div>
+
+            <!-- A4 Resume Preview -->
+            <div class="preview-container">
+                <div id="resume-preview" class="resume-preview template-classic">
+                    <!-- Resume content will be rendered here -->
+                </div>
+            </div>
+
+            <button class="btn-download" onclick="downloadPDF()">Download PDF</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">PDF export ready! Check your downloads.</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
